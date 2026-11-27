@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111614">
+    <meta name="description" content="KARAI factory intelligence dashboard">
+    <title>KARAI — Factory intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen" hidden></section>
+    <div class="app-shell" id="appShell" hidden>
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="KARAI overview">
+          <span class="brand-mark">K<span>.</span></span>
+          <span class="brand-copy"><strong>KARAI</strong><small>FACTORY INTELLIGENCE</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <div class="workspace-switch">
+          <span class="workspace-avatar">M</span>
+          <span><strong>Murukku Works</strong><small>Tamil Nadu · India</small></span>
+          <span class="switch-chevron">⌄</span>
+        </div>
+        <div class="nav-label">COMMAND</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link is-active" data-view="overview"><span class="nav-icon">◫</span>Overview<span class="nav-tail">01</span></button>
+          <button class="nav-link" data-view="production"><span class="nav-icon">◈</span>Production<span class="nav-tail">02</span></button>
+          <button class="nav-link" data-view="inventory"><span class="nav-icon">▤</span>Inventory<span class="nav-tail">03</span></button>
+          <button class="nav-link" data-view="finance"><span class="nav-icon">⌁</span>Finance<span class="nav-tail">04</span></button>
+          <button class="nav-link" data-view="audit"><span class="nav-icon">⊞</span>Audit trail<span class="nav-tail">05</span></button>
+          <button class="nav-link" data-view="users" hidden><span class="nav-icon">◎</span>Users & access<span class="nav-tail">06</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="signal-card">
+            <span class="signal-dot"></span>
+            <div><strong>Engine online</strong><small>Local benchmark data</small></div>
+            <span class="signal-wave">〰</span>
+          </div>
+          <div class="profile">
+            <div class="profile-avatar" id="profileAvatar">RK</div>
+            <div><strong id="profileName">Workspace owner</strong><small id="profileRole">OWNER</small></div>
+            <button class="profile-more" id="sidebarLogout" aria-label="Sign out">↗</button>
+          </div>
+          <div class="sidebar-foot">KARAI SYSTEMS <span>v0.2 / LOCAL</span></div>
+        </div>
+      </aside>
+
+      <main class="main-panel" id="overview">
+        <header class="topbar">
+          <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="crumb">OVERVIEW</strong></div>
+          <div class="top-actions">
+            <span class="date-chip"><i></i><span id="dateLabel">Loading date</span></span>
+            <button class="button button-dark new-entry-button" id="newEntry" hidden>＋ New entry</button>
+            <button class="icon-button" id="refreshButton" aria-label="Refresh dashboard" title="Refresh data">↻</button>
+            <span class="user-label" id="userLabel">Workspace owner</span>
+            <button class="signout-button" id="logoutButton">Sign out</button>
+          </div>
+        </header>
+
+        <div class="content" id="content">
+          <section class="page-heading reveal">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>THURSDAY, FACTORY FLOOR</div>
+              <h1 id="pageTitle">Good morning, <em>Kumar.</em></h1>
+              <p id="pageSub">Here’s the pulse of your production floor today.</p>
+            </div>
+            <div class="heading-actions">
+              <span class="demo-badge"><span></span> BENCHMARK VIEW</span>
+              <button class="button button-dark" id="exportButton"><span>↓</span> Export report</button>
+            </div>
+          </section>
+
+          <div id="viewRoot">
+            <div class="loading-panel"><span class="loader"></span>Connecting to the factory engine…</div>
+          </div>
+          <footer class="footer"><span>KARAI / ORDER-TO-AUDIT</span><span>BUILT FOR THE FLOOR, NOT THE BOARDROOM <b>✳</b></span></footer>
+        </div>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="mobile-scrim" id="scrim"></div>
+    </div>
+    <dialog class="entry-dialog" id="entryDialog" aria-labelledby="entryTitle">
+      <div id="entryContent"></div>
+    </dialog>
+  </body>
+</html>
